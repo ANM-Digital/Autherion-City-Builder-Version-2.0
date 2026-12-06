@@ -1,0 +1,167 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: deny all reads and writes by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function isValidOptionalMap(data, field) {
+      return !(field in data) || data[field] == null || data[field] is map;
+    }
+
+    function isValidOptionalInt(data, field, minVal, maxVal) {
+      return !(field in data) || (data[field] is int && data[field] >= minVal && data[field] <= maxVal);
+    }
+
+    function isValidOptionalBool(data, field) {
+      return !(field in data) || data[field] is bool;
+    }
+
+    function isValidOptionalMapList(data, field, maxLen) {
+      return !(field in data) || (
+        data[field] is list &&
+        data[field].size() <= maxLen &&
+        (data[field].size() == 0 || data[field][0] is map)
+      );
+    }
+
+    function isValidOptionalStringList(data, field, maxLen) {
+      return !(field in data) || (
+        data[field] is list &&
+        data[field].size() <= maxLen &&
+        (data[field].size() == 0 || (data[field][0] is string && data[field][0].size() <= 64))
+      );
+    }
+
+    function isValidUserCity(data) {
+      return data.keys().hasAll([
+        'uid',
+        'gridSize',
+        'gridTiles',
+        'stats',
+        'economy',
+        'savedAt',
+        'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'uid',
+        'gridSize',
+        'gridTiles',
+        'stats',
+        'economy',
+        'purchases',
+        'history',
+        'achievements',
+        'currentGoal',
+        'aiEnabled',
+        'newsFeed',
+        'cityLevel',
+        'researchedTechs',
+        'purchasedAcres',
+        'extraLandTiles',
+        'landmarks',
+        'daysUntilElection',
+        'activePolicy',
+        'lastElectionResult',
+        'neighbors',
+        'militiaBonus',
+        'dilemmaApprovalMod',
+        'warsWon',
+        'savedAt',
+        'updatedAt'
+      ])
+      && isValidId(data.uid)
+      && data.uid == request.auth.uid
+      && data.gridSize is int && data.gridSize >= 1 && data.gridSize <= 50
+      && data.gridTiles is list && data.gridTiles.size() <= 225
+      && (data.gridTiles.size() == 0 || data.gridTiles[0] is map)
+      && data.stats is map
+      && data.economy is map
+      && data.savedAt is int && data.savedAt >= 0
+      && data.updatedAt == request.time
+      && isValidOptionalStringList(data, 'purchases', 50)
+      && isValidOptionalMapList(data, 'history', 50)
+      && isValidOptionalMapList(data, 'achievements', 50)
+      && isValidOptionalMap(data, 'currentGoal')
+      && isValidOptionalBool(data, 'aiEnabled')
+      && isValidOptionalMapList(data, 'newsFeed', 25)
+      && isValidOptionalInt(data, 'cityLevel', 1, 1000)
+      && isValidOptionalStringList(data, 'researchedTechs', 20)
+      && isValidOptionalInt(data, 'purchasedAcres', 0, 100)
+      && isValidOptionalMapList(data, 'extraLandTiles', 10)
+      && isValidOptionalStringList(data, 'landmarks', 20)
+      && isValidOptionalInt(data, 'daysUntilElection', 0, 1000)
+      && isValidOptionalMap(data, 'activePolicy')
+      && isValidOptionalMap(data, 'lastElectionResult')
+      && isValidOptionalMapList(data, 'neighbors', 10)
+      && isValidOptionalInt(data, 'militiaBonus', 0, 10000)
+      && isValidOptionalInt(data, 'dilemmaApprovalMod', -100, 100)
+      && isValidOptionalInt(data, 'warsWon', 0, 100000);
+    }
+
+    match /users_cities/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserCity(incoming());
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserCity(incoming())
+        && incoming().uid == existing().uid
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'gridSize',
+          'gridTiles',
+          'stats',
+          'economy',
+          'purchases',
+          'history',
+          'achievements',
+          'currentGoal',
+          'aiEnabled',
+          'newsFeed',
+          'cityLevel',
+          'researchedTechs',
+          'purchasedAcres',
+          'extraLandTiles',
+          'landmarks',
+          'daysUntilElection',
+          'activePolicy',
+          'lastElectionResult',
+          'neighbors',
+          'militiaBonus',
+          'dilemmaApprovalMod',
+          'warsWon',
+          'savedAt',
+          'updatedAt'
+        ]);
+      allow delete: if isValidId(userId) && isOwner(userId);
+    }
+  }
+}

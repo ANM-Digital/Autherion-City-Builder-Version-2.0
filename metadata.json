@@ -1,0 +1,10 @@
+{
+  "name": "Remix City Builder",
+  "description": "Manage a virtual metropolis and fulfill tasks provided by Gemini.",
+  "requestFramePermissions": [
+    "notifications"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

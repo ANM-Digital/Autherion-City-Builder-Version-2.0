@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#0c4a6e" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde047" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#sky)" />
+  <!-- Floating Island Platform -->
+  <polygon points="256,374 410,296 256,218 102,296" fill="#34d399" />
+  <polygon points="102,296 256,374 256,416 102,338" fill="#78350f" />
+  <polygon points="410,296 256,374 256,416 410,338" fill="#451a03" />
+  <!-- Central Tower -->
+  <polygon points="256,120 318,152 256,184 194,152" fill="#e0f2fe" />
+  <polygon points="194,152 256,184 256,310 194,278" fill="#38bdf8" />
+  <polygon points="318,152 256,184 256,310 318,278" fill="#0369a1" />
+  <!-- Left Residential Block -->
+  <polygon points="170,210 212,232 170,254 128,232" fill="#fef08a" />
+  <polygon points="128,232 170,254 170,312 128,290" fill="#fb923c" />
+  <polygon points="212,232 170,254 170,312 212,290" fill="#c2410c" />
+  <!-- Right Commercial Block -->
+  <polygon points="342,200 384,222 342,244 300,222" fill="#c4b5fd" />
+  <polygon points="300,222 342,244 342,312 300,290" fill="#818cf8" />
+  <polygon points="384,222 342,244 342,312 384,290" fill="#4338ca" />
+  <!-- Sun Accent -->
+  <circle cx="384" cy="122" r="32" fill="url(#gold)" opacity="0.95" />
+</svg>

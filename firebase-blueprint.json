@@ -1,0 +1,106 @@
+{
+  "entities": {
+    "UserCity": {
+      "title": "UserCity",
+      "description": "Persisted AUTHERION player city state, economy, flattened grid tiles, diplomacy, and election data.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "gridSize": {
+          "type": "integer"
+        },
+        "gridTiles": {
+          "type": "array"
+        },
+        "stats": {
+          "type": "object"
+        },
+        "economy": {
+          "type": "object"
+        },
+        "purchases": {
+          "type": "array"
+        },
+        "history": {
+          "type": "array"
+        },
+        "achievements": {
+          "type": "array"
+        },
+        "currentGoal": {
+          "type": "object"
+        },
+        "aiEnabled": {
+          "type": "boolean"
+        },
+        "newsFeed": {
+          "type": "array"
+        },
+        "cityLevel": {
+          "type": "integer"
+        },
+        "daysUntilElection": {
+          "type": "integer"
+        },
+        "activePolicy": {
+          "type": "object"
+        },
+        "lastElectionResult": {
+          "type": "object"
+        },
+        "neighbors": {
+          "type": "array"
+        },
+        "militiaBonus": {
+          "type": "integer"
+        },
+        "dilemmaApprovalMod": {
+          "type": "integer"
+        },
+        "warsWon": {
+          "type": "integer"
+        },
+        "researchedTechs": {
+          "type": "array"
+        },
+        "purchasedAcres": {
+          "type": "integer"
+        },
+        "extraLandTiles": {
+          "type": "array"
+        },
+        "landmarks": {
+          "type": "array"
+        },
+        "savedAt": {
+          "type": "integer"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "gridSize",
+        "gridTiles",
+        "stats",
+        "economy",
+        "savedAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users_cities/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserCity"
+      },
+      "description": "Private cloud save document for each verified signed-in player keyed by Firebase Auth UID."
+    }
+  }
+}

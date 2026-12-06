@@ -1,0 +1,31 @@
+{
+  "packageId": "com.autherion.citybuilder",
+  "host": "ais-pre-pduegqx5kfvcmkmub5rjyl-94166306083.europe-west2.run.app",
+  "name": "AUTHERION",
+  "launcherName": "AUTHERION",
+  "display": "standalone",
+  "themeColor": "#0c4a6e",
+  "navigationColor": "#0c4a6e",
+  "backgroundColor": "#0c4a6e",
+  "enableNotifications": true,
+  "startUrl": "/",
+  "iconUrl": "https://ais-pre-pduegqx5kfvcmkmub5rjyl-94166306083.europe-west2.run.app/pwa-512x512.png",
+  "maskableIconUrl": "https://ais-pre-pduegqx5kfvcmkmub5rjyl-94166306083.europe-west2.run.app/pwa-maskable-512x512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "autherion"
+  },
+  "appVersionCode": 1,
+  "appVersionName": "1.0.0",
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli",
+  "fallbackType": "customtabs",
+  "features": {
+    "playBilling": {
+      "enabled": true
+    }
+  },
+  "orientation": "default",
+  "fingerprints": []
+}

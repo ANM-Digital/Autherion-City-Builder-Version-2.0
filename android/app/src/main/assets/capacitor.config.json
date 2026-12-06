@@ -1,0 +1,14 @@
+{
+	"appId": "com.autherion.citybuilder",
+	"appName": "AUTHERION",
+	"webDir": "dist",
+	"server": {
+		"androidScheme": "https"
+	},
+	"plugins": {
+		"AdMob": {
+			"initializeForTesting": false,
+			"androidAppIdEnv": "VITE_ADMOB_APP_ID"
+		}
+	}
+}

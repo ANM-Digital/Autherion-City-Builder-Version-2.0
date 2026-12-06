@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">AUTHERION</string>
+    <string name="title_activity_main">AUTHERION</string>
+    <string name="package_name">com.autherion.citybuilder</string>
+    <string name="custom_url_scheme">com.autherion.citybuilder</string>
+</resources>
